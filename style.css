@@ -1,0 +1,148 @@
+/* Remove default spacing */
+
+body{
+    margin:0;
+    padding:0;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#5B86E5,#36D1DC);
+}
+
+
+/* Main card */
+
+.container{
+
+    width:500px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+
+}
+
+
+h1{
+
+    font-size:48px;
+
+    margin-bottom:15px;
+
+}
+
+
+.subtitle{
+
+    font-size:22px;
+
+    color:#555;
+
+    margin-bottom:40px;
+
+}
+
+
+/* Nintendo-style buttons */
+
+.menuButton{
+
+    width:100%;
+
+    padding:18px;
+
+    margin:12px 0;
+
+    font-size:24px;
+
+    border:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    background:#ff4757;
+
+    color:white;
+
+    transition:0.25s;
+}
+
+
+.menuButton:hover{
+
+    transform:scale(1.05);
+
+    background:#ff6b81;
+
+}
+.hidden{
+    display:none;
+}
+
+.screen{
+    width:500px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+.redButton{
+    background:#e74c3c;
+}
+
+.blueButton{
+    background:#3498db;
+}
+
+.yellowButton{
+    background:#f1c40f;
+    color:#333;
+}
+
+.greenButton{
+    background:#2ecc71;
+}
+.correct{
+
+    border:4px solid #27AE60;
+
+    box-shadow:0 0 20px rgba(39,174,96,.5);
+
+}
+
+.wrong{
+
+    border:4px solid #E74C3C;
+
+    box-shadow:0 0 20px rgba(231,76,60,.5);
+
+}
+
+.menuButton:disabled{
+
+    opacity:.85;
+
+    cursor:default;
+
+}

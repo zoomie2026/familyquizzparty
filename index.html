@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Family Quiz Party</title>
+
+    <!-- Nintendo-style font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Our stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="homeScreen" class="screen">
+
+    <h1 class="gameTitle">
+        🎉 Family Quiz Party 🎉
+    </h1>
+
+    <p class="subtitle">
+        Can you become the Quiz Champion?
+    </p>
+
+    <button id="startButton" class="menuButton">
+        ▶ Start Game
+    </button>
+
+</div>
+
+
+<div id="quizScreen" class="screen hidden">
+
+
+
+<div class="quizHeader">
+    <div id="questionNumber"></div>
+    <div id="score"></div>
+</div>
+
+<h2 id="questionText"></h2>
+
+<div id="answerContainer"></div>
+
+<div id="feedbackPanel" class="hidden">
+    <h2 id="feedbackTitle"></h2>
+    <p id="feedbackText"></p>
+
+    <button id="nextButton" class="menuButton">
+        ▶ Next
+    </button>
+</div>
+</div>
+
+<div id="resultScreen" class="screen hidden">
+
+    <h1>🏆 Quiz Complete!</h1>
+
+    <h2 id="finalScore"></h2>
+
+    <h3 id="correctCount"></h3>
+
+    <button id="playAgainButton" class="menuButton">
+        🔄 Play Again
+    </button>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
