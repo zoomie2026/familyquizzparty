@@ -9,6 +9,7 @@ let currentQuestion = 0;
 let score = 0;
 let questionLocked = false;
 let answerHistory = [];
+let playerName = "";
 
 // ---------- Colours ----------
 
@@ -48,17 +49,30 @@ document.getElementById("correctCount");
 const playAgainButton =
 document.getElementById("playAgainButton");
 
+const playerNameInput =
+document.getElementById("playerName");
+
+const questionImage =
+    document.getElementById("questionImage");
 // ---------- Events ----------
 
 startButton.addEventListener("click", startGame);
 nextButton.addEventListener("click", nextQuestion);
-playAgainButton.onclick = startGame;
+playAgainButton.onclick = goHome;
 
 // =====================================
 // Start Game
 // =====================================
 
 function startGame() {
+
+    playerName = playerNameInput.value.trim();
+
+    if(playerName === ""){
+
+        playerName = "bạn";
+
+    }
 
     currentQuestion = 0;
     score = 0;
@@ -75,6 +89,7 @@ function startGame() {
 // =====================================
 
 function showQuestion() {
+    
     nextButton.disabled = true;
     questionLocked = false;
 
@@ -83,6 +98,8 @@ function showQuestion() {
     feedbackText.textContent = "";
     
     const q = QUESTIONS[currentQuestion];
+
+    updateQuestionImage(q);
 
     questionNumber.textContent =
         `Question ${currentQuestion + 1} of ${QUESTIONS.length}`;
@@ -109,6 +126,7 @@ function showQuestion() {
 
     });
     nextButton.disabled = false;
+  
 }
 
 // =====================================
@@ -185,13 +203,13 @@ if (selectedIndex === q.correct) {
 
         score += 100;
 
-        feedbackTitle.textContent = "✅ Eo ôi, giỏi vãi!";
+        feedbackTitle.textContent = ` 🎉 Èo ôi, ${playerName} giỏi vãi!`;
 
     } else {
 
         buttons[selectedIndex].classList.add("wrong");
 
-        feedbackTitle.textContent = "❌ Sai rồi lêu lêu";
+        feedbackTitle.textContent = `❌ Sai rồi lêu lêu ${playerName} 😄`;
 
         feedbackText.textContent =
         `Correct answer: ${q.answers[q.correct]}
@@ -215,7 +233,8 @@ if (selectedIndex === q.correct) {
         nextButton.textContent = "▶ Next Question";
 
     }
-
+    
+    nextButton.disabled = false;
     feedbackPanel.classList.remove("hidden");
 
 }
@@ -245,7 +264,7 @@ function nextQuestion() {
 // =====================================
 
 function showResults(){
-
+    saveHighScore();
     quizScreen.classList.add("hidden");
 
     resultScreen.classList.remove("hidden");
@@ -258,5 +277,81 @@ function showResults(){
 
     correctCount.textContent =
         `Correct Answers: ${correct} / ${QUESTIONS.length}`;
+
+}
+
+function saveHighScore(){
+
+    let scores =
+        JSON.parse(localStorage.getItem("highScores")) || [];
+
+    scores.push({
+
+        name: playerName,
+
+        score: score
+
+    });
+
+    scores.sort((a,b)=>b.score-a.score);
+
+    scores = scores.slice(0,10);
+
+    localStorage.setItem(
+        "highScores",
+        JSON.stringify(scores)
+    );
+
+}
+
+function updateLeaderboard(){
+
+    const board =
+        document.getElementById("leaderboard");
+
+    let scores =
+        JSON.parse(localStorage.getItem("highScores")) || [];
+
+    board.innerHTML="";
+
+    scores.forEach((player,index)=>{
+
+        const row=document.createElement("div");
+
+        row.textContent =
+        `${index+1}. ${player.name} - ${player.score}`;
+
+        board.appendChild(row);
+
+    });
+
+}
+updateLeaderboard();
+
+function goHome() {
+
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    homeScreen.classList.remove("hidden");
+
+    updateLeaderboard();
+
+    playerNameInput.focus();
+
+}
+
+function updateQuestionImage(q) {
+
+    if (q.image) {
+
+        questionImage.src = "images/" + q.image;
+        questionImage.style.display = "block";
+
+    } else {
+
+        questionImage.removeAttribute("src");
+        questionImage.style.display = "none";
+
+    }
 
 }

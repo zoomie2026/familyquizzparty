@@ -10,7 +10,8 @@
             "Thúy"
         ],
 
-        correct: 1
+        correct: 1,
+        explanation: "Dung vừa xinh đẹp vừa nấu ăn ngon!"
     },
 
     {
@@ -23,34 +24,10 @@
             "Phở ông Thông"
         ],
 
-        correct: 1
+        correct: 1,
+        explanation: "Phở 981 ngon hơn 581 tận 400 mạng!"
     },
 
-    {
-        question: "Ai đẹp trai nhất?",
-
-        answers: [
-            "Finn",
-            "Ngao",
-            "Minh",
-            "Ân"
-        ],
-
-        correct: 3
-    },
-
-    {
-        question: "Ai xinh gái nhất?",
-
-        answers: [
-            "Dung",
-            "Bà Yến",
-            "Cún",
-            "Thúy"
-        ],
-
-        correct: 0
-    },
 
     {
         question: "Ai ghê gớm nhất?",
@@ -63,6 +40,41 @@
         ],
 
         correct: 0
+    },
+
+    {
+    question: "Ngao ăn gì đấy?",
+
+    image: "ngao_an_kem.jpg",
+
+    answers: [
+        "Mứt",
+        "Goomba",
+        "Kem",
+        "Cứt"
+    ],
+
+    correct: 1,
+
+    explanation: "Đây là con Goomba giả dạng kem đấy"
+    },
+
+      {
+    question: "Ai mà xinh thế?",
+
+    image: "rang_cun.jpeg",
+
+    answers: [
+        "Hoàng An",
+        "Con Mun",
+        "Thúy",
+        "Goomba"
+    ],
+
+    correct: 0,
+
+    explanation: "Là cún dễ thương đấy"
     }
+
 
 ];// Family Quiz Party
